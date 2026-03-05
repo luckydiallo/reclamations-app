@@ -87,6 +87,7 @@ export class ReclamationUpdateComponent implements OnInit {
     } else {
       this.subscribeToSaveResponse(this.reclamationService.create(reclamation));
     }
+    console.log("La reclamation envoyé par la methode save du component", reclamation)
   }
 
   setJustificatif(event: Event): void {
@@ -108,6 +109,7 @@ export class ReclamationUpdateComponent implements OnInit {
         justificatifContentType: file.type,
       });
     };
+    console.log('JUSTIFICATIF VALUE:', this.editForm.get('justificatif')?.value, 'JUSTIFICATIF CONTENT TYPE:', this.editForm.get('justificatifContentType')?.value);
     reader.readAsDataURL(file);
   }
 
@@ -226,6 +228,7 @@ export class ReclamationUpdateComponent implements OnInit {
         this.usersSharedCollection,
         { id: account.id!, login: account.login }
       );
+
   });
 }
 

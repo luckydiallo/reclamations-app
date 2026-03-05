@@ -1,9 +1,16 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["src/main/webapp/**/*.ts"],
   "compilerOptions": {
     "composite": true,
+    "declaration": true,
     "outDir": "target/out-tsc/spec",
     "types": ["jest", "node"]
-  }
+  },
+  "include": [
+    "src/main/webapp/**/*.ts",
+    "src/**/*.spec.ts",
+    "src/main/webapp/app/login/login.component.spec.ts",
+    "src/**/*.d.ts",
+    "src/test/*.ts"
+  ]
 }

@@ -1,14 +1,16 @@
+```html
 <div class="container d-flex justify-content-center mt-4">
   <div class="col-lg-9 col-xl-8">
     <div class="card shadow-lg border-0 rounded-4">
       <div class="card-body p-4">
 
-        <!-- Titre -->
+        <!-- TITRE -->
         <div class="text-center mb-4">
           <h2 class="fw-bold text-primary" *ngIf="!isScolarite && !isProfesseur">
             <fa-icon icon="file-alt"></fa-icon>
             Nouvelle réclamation
           </h2>
+
           <h2 class="fw-bold text-warning" *ngIf="isScolarite || isProfesseur">
             <fa-icon icon="edit"></fa-icon>
             Correction de note
@@ -17,120 +19,278 @@
             Merci de renseigner soigneusement les informations demandées
           </p>
         </div>
-
         <jhi-alert-error></jhi-alert-error>
 
         <form [formGroup]="editForm" (ngSubmit)="save()" novalidate>
 
-          <!-- ================= IDENTITÉ ================= -->
+          <!-- ================= IDENTITE ================= -->
           <div *ngIf="!isScolarite && !isProfesseur">
+
             <h5 class="text-secondary mb-3">
               <fa-icon icon="user"></fa-icon> Identité du réclamant
             </h5>
-
             <div class="row">
+              <!-- NOM -->
               <div class="col-md-6 mb-3">
                 <label class="form-label">Nom</label>
-                <input class="form-control" formControlName="nomReclamant" />
+
+                <input
+                  class="form-control"
+                  formControlName="nomReclamant"
+                  [class.is-invalid]="editForm.get('nomReclamant')?.invalid && editForm.get('nomReclamant')?.touched"
+                />
+
+                <div class="invalid-feedback" *ngIf="editForm.get('nomReclamant')?.touched">
+
+                  <span *ngIf="editForm.get('nomReclamant')?.errors?.['required']">
+                    Le nom est obligatoire
+                  </span>
+
+                  <span *ngIf="editForm.get('nomReclamant')?.errors?.['maxlength']">
+                    Maximum 150 caractères
+                  </span>
+
+                  <span *ngIf="editForm.get('nomReclamant')?.errors?.['pattern']">
+                    Entrée invalide (lettres uniquement)
+                  </span>
+
+                </div>
               </div>
 
+              <!-- PRENOM -->
               <div class="col-md-6 mb-3">
                 <label class="form-label">Prénom</label>
-                <input class="form-control" formControlName="prenomReclamant" />
+
+                <input
+                  class="form-control"
+                  formControlName="prenomReclamant"
+                  [class.is-invalid]="editForm.get('prenomReclamant')?.invalid && editForm.get('prenomReclamant')?.touched"
+                />
+
+                <div class="invalid-feedback" *ngIf="editForm.get('prenomReclamant')?.touched">
+
+                  <span *ngIf="editForm.get('prenomReclamant')?.errors?.['required']">
+                    Le prénom est obligatoire
+                  </span>
+
+                  <span *ngIf="editForm.get('prenomReclamant')?.errors?.['maxlength']">
+                    Maximum 150 caractères
+                  </span>
+
+                </div>
               </div>
+
             </div>
-            
+
+            <!-- NIVEAU ETUDE -->
             <div class="mb-3">
               <label class="form-label">Niveau d'étude</label>
+
               <select class="form-select" formControlName="niveauEtude">
                 @for (niveau of niveauxEtude; track niveau) {
                   <option [value]="niveau">{{ niveau }}</option>
                 }
               </select>
             </div>
+
           </div>
 
           <hr *ngIf="!isScolarite && !isProfesseur" />
-            <!-- ================= RÉCLAMATION ================= -->
-            <div *ngIf="!isScolarite && !isProfesseur">
-              <h5 class="text-secondary mb-3">
-                <fa-icon icon="clipboard-list"></fa-icon> Détails de la réclamation
-              </h5>
 
-              <div class="mb-3">
-                <label class="form-label">Objet</label>
-                <input class="form-control" formControlName="objetReclamation" />
-              </div>
+          <!-- ================= RECLAMATION ================= -->
+          <div *ngIf="!isScolarite && !isProfesseur">
 
-              <div class="mb-3">
-                <label class="form-label">Motif</label>
-                <textarea
-                  class="form-control"
-                  formControlName="motifReclamation"
-                  rows="5"
-                  placeholder="Décrivez clairement le motif de votre réclamation..."
-                  style="resize: vertical;"
-                ></textarea>
-              </div>
+            <h5 class="text-secondary mb-3">
+              <fa-icon icon="clipboard-list"></fa-icon>
+              Détails de la réclamation
+            </h5>
+
+            <!-- OBJET -->
+            <div class="mb-3">
+              <label class="form-label">Objet</label>
+
+              <input
+                class="form-control"
+                formControlName="objetReclamation"
+              />
             </div>
 
-          <hr />
+            <!-- MOTIF -->
+            <div class="mb-3">
+              <label class="form-label">Motif</label>
 
-          <!-- ================= ACADÉMIQUE ================= -->
+              <textarea
+                class="form-control"
+                rows="5"
+                formControlName="motifReclamation"
+                [class.is-invalid]="editForm.get('motifReclamation')?.invalid && editForm.get('motifReclamation')?.touched"
+              ></textarea>
+
+              <div class="invalid-feedback" *ngIf="editForm.get('motifReclamation')?.errors?.['required']">
+                Le motif est obligatoire
+              </div>
+
+            </div>
+
+          </div>
+
+          <hr>
+
+          <!-- ================= INFORMATIONS ACADEMIQUES ================= -->
+
           <h5 class="text-secondary mb-3">
-            <fa-icon icon="graduation-cap"></fa-icon> Informations académiques
+            <fa-icon icon="graduation-cap"></fa-icon>
+            Informations académiques
           </h5>
 
-          <div *ngIf="!isScolarite && !isProfesseur" class="row">
+          <div class="row" *ngIf="!isScolarite && !isProfesseur">
+
+            <!-- FILIERE -->
             <div class="col-md-6 mb-3">
               <label class="form-label">Filière</label>
-              <select class="form-select" formControlName="filiere" [compareWith]="compareFiliere">
+
+              <select
+                class="form-select"
+                formControlName="filiere"
+                [compareWith]="compareFiliere"
+                [class.is-invalid]="editForm.get('filiere')?.invalid && editForm.get('filiere')?.touched"
+              >
                 <option [ngValue]="null">-- Sélectionner --</option>
+
                 @for (f of filieresSharedCollection; track $index) {
                   <option [ngValue]="f">{{ f.nomFiliere }}</option>
                 }
+
               </select>
+
+              <div class="invalid-feedback">
+                Filière obligatoire
+              </div>
+
             </div>
 
-            <div *ngIf="!isScolarite && !isProfesseur" class="col-md-6 mb-3">
+            <!-- MATIERE -->
+            <div class="col-md-6 mb-3">
               <label class="form-label">Matière</label>
-              <select class="form-select" formControlName="matiere" [compareWith]="compareMatiere">
+
+              <select
+                class="form-select"
+                formControlName="matiere"
+                [compareWith]="compareMatiere"
+                [class.is-invalid]="editForm.get('matiere')?.invalid && editForm.get('matiere')?.touched"
+              >
+
                 <option [ngValue]="null">-- Sélectionner --</option>
+
                 @for (m of matieresSharedCollection; track $index) {
                   <option [ngValue]="m">{{ m.nomMatiere }}</option>
                 }
+
               </select>
+
+              <div class="invalid-feedback">
+                Matière obligatoire
+              </div>
             </div>
           </div>
 
           <div class="row">
-            <div *ngIf="!isScolarite && !isProfesseur" class="col-md-6 mb-3">
+
+            <!-- NOTE ACTUELLE -->
+            <div class="col-md-6 mb-3" *ngIf="!isScolarite && !isProfesseur">
+
               <label class="form-label">Note actuelle</label>
-              <input type="number" class="form-control" formControlName="noteActuelle" />
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="noteActuelle"
+                [class.is-invalid]="editForm.get('noteActuelle')?.invalid && editForm.get('noteActuelle')?.touched"
+              />
+
+              <div class="invalid-feedback">
+
+                <span *ngIf="editForm.get('noteActuelle')?.errors?.['required']">
+                  La note est obligatoire
+                </span>
+
+                <span *ngIf="editForm.get('noteActuelle')?.errors?.['min']">
+                  La note doit être ≥ 0
+                </span>
+
+                <span *ngIf="editForm.get('noteActuelle')?.errors?.['max']">
+                  La note doit être ≤ 20
+                </span>
+
+              </div>
+
             </div>
 
+            <!-- NOTE CORRIGEE -->
             <div class="col-md-6 mb-3">
+
               <label class="form-label">Note corrigée</label>
-              <input type="number" class="form-control" formControlName="noteCorrige" />
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="noteCorrige"
+                [class.is-invalid]="editForm.get('noteCorrige')?.invalid && editForm.get('noteCorrige')?.touched"
+              />
+
+              <div class="invalid-feedback">
+
+                <span *ngIf="editForm.get('noteCorrige')?.errors?.['min']">
+                  La note doit être ≥ 0
+                </span>
+
+                <span *ngIf="editForm.get('noteCorrige')?.errors?.['max']">
+                  La note doit être ≤ 20
+                </span>
+
+              </div>
+
             </div>
+
           </div>
 
-          <div *ngIf="!isScolarite && !isProfesseur" class="mb-3">
+          <!-- PROFESSEUR -->
+          <div class="mb-3" *ngIf="!isScolarite && !isProfesseur">
+
             <label class="form-label">Professeur</label>
-            <select class="form-select" formControlName="professeur" [compareWith]="compareUser">
+
+            <select
+              class="form-select"
+              formControlName="professeur"
+              [compareWith]="compareUser"
+              [class.is-invalid]="editForm.get('professeur')?.invalid && editForm.get('professeur')?.touched"
+            >
+
               <option [ngValue]="null">-- Sélectionner --</option>
+
               @for (p of professeursSharedCollection; track $index) {
-                <option [ngValue]="p">{{ p.lastName }} {{ p.firstName }}</option>
+                <option [ngValue]="p">
+                  {{ p.lastName }} {{ p.firstName }}
+                </option>
               }
+
             </select>
+
+            <div class="invalid-feedback">
+              Professeur obligatoire
+            </div>
+
           </div>
 
-          <hr *ngIf="!isScolarite && !isProfesseur" />
+          <hr *ngIf="!isScolarite && !isProfesseur">
 
           <!-- ================= JUSTIFICATIF ================= -->
+
           <div *ngIf="!isScolarite && !isProfesseur">
+
             <h5 class="text-secondary mb-3">
-              <fa-icon icon="paperclip"></fa-icon> Justificatif
+              <fa-icon icon="paperclip"></fa-icon>
+              Justificatif
             </h5>
 
             <input
@@ -140,19 +300,34 @@
               (change)="setJustificatif($event)"
             />
 
+            <div
+              class="text-danger mt-2"
+              *ngIf="editForm.get('justificatif')?.invalid && editForm.get('justificatif')?.touched"
+            >
+              Le justificatif est obligatoire
+            </div>
+
             <div class="mt-3 text-center" *ngIf="editForm.get('justificatif')?.value">
               <img
                 class="img-thumbnail shadow-sm"
-                style="max-height: 220px"
+                style="max-height:220px"
                 [src]="'data:' + editForm.get('justificatifContentType')?.value + ';base64,' + editForm.get('justificatif')?.value"
               />
             </div>
+
           </div>
 
           <!-- ================= ACTIONS ================= -->
+
           <div class="d-flex justify-content-end gap-2 mt-4">
-            <button type="button" class="btn btn-outline-secondary" (click)="previousState()">
-              <fa-icon icon="arrow-left"></fa-icon> Annuler
+
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="previousState()"
+            >
+              <fa-icon icon="arrow-left"></fa-icon>
+              Annuler
             </button>
 
             <button
@@ -160,12 +335,16 @@
               class="btn btn-primary px-4"
               [disabled]="editForm.invalid || isSaving"
             >
-              <fa-icon icon="save"></fa-icon> Sauvegarder
+              <fa-icon icon="save"></fa-icon>
+              Sauvegarder
             </button>
+
           </div>
 
         </form>
+
       </div>
     </div>
   </div>
 </div>
+```

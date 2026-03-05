@@ -59,8 +59,12 @@ export class ReclamationFormService {
         },
       ),
       nomReclamant: new FormControl(reclamationRawValue.nomReclamant, {
-        validators: [Validators.required, Validators.maxLength(150)],
-      }),
+  validators: [
+    Validators.required,
+    Validators.maxLength(150),
+    Validators.pattern(/^[A-Za-zÀ-ÿ\s'-]+$/)
+  ],
+  }),
       prenomReclamant: new FormControl(reclamationRawValue.prenomReclamant, {
         validators: [Validators.required, Validators.maxLength(150)],
       }),
@@ -75,13 +79,17 @@ export class ReclamationFormService {
       motifReclamation: new FormControl(reclamationRawValue.motifReclamation, {
         validators: [Validators.required],
       }),
-      justificatif: new FormControl(reclamationRawValue.justificatif),
+      justificatif: new FormControl(reclamationRawValue.justificatif, {
+        validators: [Validators.required],
+      }),
       justificatifContentType: new FormControl(reclamationRawValue.justificatifContentType),
       etatReclamation: new FormControl(reclamationRawValue.etatReclamation),
       noteActuelle: new FormControl(reclamationRawValue.noteActuelle, {
-        validators: [Validators.required],
+        validators: [Validators.required, Validators.max(20), Validators.min(0)],
       }),
-      noteCorrige: new FormControl(reclamationRawValue.noteCorrige),
+      noteCorrige: new FormControl(reclamationRawValue.noteCorrige , {
+        validators: [Validators.max(20), Validators.min(0)],
+      }),
       filiere: new FormControl(reclamationRawValue.filiere, {
         validators: [Validators.required],
       }),
